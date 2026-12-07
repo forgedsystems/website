@@ -1,0 +1,241 @@
+/* ==========================================================================
+   forgEDsystems — site styles
+   Loads AFTER Pico CSS (see the <link> order in each page's <head>),
+   so anything here overrides Pico's defaults.
+
+   How this file is organized:
+     1. Palette      — every color lives here, once. Change a color here and
+                       it changes everywhere.
+     2. Pico setup   — tells Pico to use our palette instead of its blue.
+     3. Layout       — header, nav, footer.
+     4. Type         — headings, the small all-caps "eyebrow" labels.
+     5. Components   — cards, buttons, the contact form placeholder, 404.
+   ========================================================================== */
+
+
+/* 1. Palette ------------------------------------------------------------- */
+:root {
+  --fs-cream:   #f5eedf;  /* page background                         */
+  --fs-sand:    #eadabb;  /* soft panels, borders                    */
+  --fs-forest:  #2c3e35;  /* header, footer, primary buttons         */
+  --fs-moss:    #3f4939;  /* hover state for forest                  */
+  --fs-gold:    #c8a050;  /* accents: rules, underlines, highlights  */
+  --fs-bronze:  #9c8449;  /* secondary accent                        */
+  --fs-olive:   #6e6741;  /* muted text (passes contrast on cream)   */
+  --fs-taupe:   #9a8b6e;  /* decorative only — too light for text    */
+  --fs-ink:     #1a1208;  /* body text and headings                  */
+
+  --fs-serif: Georgia, "Times New Roman", serif;
+}
+
+
+/* 2. Pico setup ----------------------------------------------------------
+   Pico uses CSS variables named --pico-*. We point them at our palette.
+   The long selector matches the one Pico uses, so ours wins.            */
+:root:not([data-theme="dark"]),
+[data-theme="light"] {
+  --pico-background-color: var(--fs-cream);
+  --pico-color: var(--fs-ink);
+  --pico-muted-color: var(--fs-olive);
+  --pico-muted-border-color: var(--fs-sand);
+
+  --pico-primary: var(--fs-forest);
+  --pico-primary-background: var(--fs-forest);
+  --pico-primary-border: var(--fs-forest);
+  --pico-primary-underline: var(--fs-gold);
+  --pico-primary-hover: var(--fs-moss);
+  --pico-primary-hover-background: var(--fs-moss);
+  --pico-primary-hover-border: var(--fs-moss);
+  --pico-primary-hover-underline: var(--fs-gold);
+  --pico-primary-focus: rgba(200, 160, 80, 0.45);
+  --pico-primary-inverse: var(--fs-cream);
+
+  --pico-secondary: var(--fs-forest);
+  --pico-secondary-background: transparent;
+  --pico-secondary-border: var(--fs-forest);
+  --pico-secondary-hover: var(--fs-moss);
+  --pico-secondary-hover-background: rgba(44, 62, 53, 0.08);
+  --pico-secondary-hover-border: var(--fs-moss);
+  --pico-secondary-inverse: var(--fs-forest);
+
+  --pico-h1-color: var(--fs-ink);
+  --pico-h2-color: var(--fs-ink);
+  --pico-h3-color: var(--fs-ink);
+
+  --pico-card-background-color: #fbf7ee;
+  --pico-card-sectioning-background-color: var(--fs-sand);
+  --pico-card-box-shadow: 0 1px 0 var(--fs-sand);
+
+  --pico-form-element-background-color: #fffdf8;
+  --pico-form-element-border-color: var(--fs-sand);
+  --pico-form-element-focus-color: var(--fs-gold);
+}
+
+
+/* 3. Layout -------------------------------------------------------------- */
+
+/* Make the page a column so the footer always sits at the bottom,
+   even on short pages like the 404. */
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+body > main {
+  flex: 1;
+}
+
+/* Space between stacked sections. */
+main > section {
+  margin-top: 2.5rem;
+}
+
+/* Header: a forest-green band across the top, with a thin gold rule. */
+.site-header {
+  background: var(--fs-forest);
+  border-bottom: 3px solid var(--fs-gold);
+}
+/* On narrow screens, let the page links wrap under the wordmark. */
+.site-header nav {
+  flex-wrap: wrap;
+}
+.site-header nav a {
+  color: var(--fs-cream);
+  text-decoration: none;
+}
+.site-header nav a:hover,
+.site-header nav a[aria-current="page"] {
+  color: var(--fs-gold);
+}
+
+/* The wordmark: "forg" + "ED" (gold) + "systems" */
+.brand {
+  font-family: var(--fs-serif);
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.brand span {
+  color: var(--fs-gold);
+}
+
+/* Main content gets breathing room top and bottom. */
+main.container {
+  padding-top: 3rem;
+  padding-bottom: 4rem;
+}
+
+/* Footer mirrors the header. */
+.site-footer {
+  background: var(--fs-forest);
+  border-top: 3px solid var(--fs-gold);
+  color: var(--fs-sand);
+  padding: 2rem 0;
+  font-size: 0.875rem;
+}
+.site-footer a {
+  color: var(--fs-cream);
+}
+.site-footer p {
+  color: var(--fs-sand);   /* Pico sets paragraph color itself, so set it here too */
+  margin-bottom: 0.25rem;
+}
+
+
+/* 4. Type ---------------------------------------------------------------- */
+h1, h2, h3 {
+  font-family: var(--fs-serif);
+  letter-spacing: 0.01em;
+}
+
+/* A short gold rule under each page's main heading, like the logo's. */
+h1::after {
+  content: "";
+  display: block;
+  width: 4rem;
+  height: 3px;
+  margin-top: 0.75rem;
+  background: var(--fs-gold);
+}
+
+/* Small all-caps label that sits above a heading. */
+.eyebrow {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: var(--fs-olive);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+/* A larger intro paragraph under the h1. */
+.lead {
+  font-size: 1.2rem;
+  color: var(--fs-olive);
+  max-width: 40rem;
+}
+
+/* Links in body text: ink with a gold underline. */
+main a:not([role="button"]) {
+  color: var(--fs-forest);
+  text-decoration-color: var(--fs-gold);
+  text-underline-offset: 0.2em;
+}
+
+
+/* 5. Components ---------------------------------------------------------- */
+
+/* Cards get a gold top edge. */
+article {
+  border-top: 3px solid var(--fs-gold);
+}
+
+/* Checklist-style list with gold check marks. */
+.checks {
+  padding-left: 0;
+}
+.checks li {
+  list-style: none;
+  padding-left: 1.75rem;
+  position: relative;
+}
+.checks li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--fs-bronze);
+  font-weight: 700;
+}
+
+/* Placeholder box for the Google Form until you paste its <iframe>. */
+.form-placeholder {
+  border: 2px dashed var(--fs-bronze);
+  border-radius: var(--pico-border-radius);
+  padding: 2rem;
+  text-align: center;
+  color: var(--fs-olive);
+  background: #fbf7ee;
+}
+.form-embed iframe {
+  width: 100%;
+  min-height: 900px;
+  border: 0;
+}
+
+/* 404 page: a big serif number, centered. */
+.not-found {
+  text-align: center;
+  padding: 4rem 0;
+}
+.not-found .big-number {
+  font-family: var(--fs-serif);
+  font-size: clamp(5rem, 18vw, 9rem);
+  line-height: 1;
+  color: var(--fs-forest);
+  margin-bottom: 0.5rem;
+}
+.not-found h1::after {
+  margin-left: auto;
+  margin-right: auto;
+}
